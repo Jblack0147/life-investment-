@@ -1,14 +1,23 @@
-function calcROI() {
-  let amount = document.getElementById("amount").value;
-  let roi = amount * 1.5;
-  document.getElementById("roi-result").innerText = `Projected ROI: $${roi.toFixed(2)} (after 5 days)`;
+function calculateROI() {
+  const amount = document.getElementById("investment").value;
+  if (!amount || isNaN(amount)) {
+    document.getElementById("roiResult").innerText = "Please enter a valid number.";
+    return;
+  }
+  const roi = amount * 1.75; // Simulated 75% return
+  document.getElementById("roiResult").innerText = `Projected ROI: $${roi.toFixed(2)}`;
 }
 
-function deposit() {
-  alert("📩 Deposit request sent to backend team.");
-  window.open("https://t.me/yourtelegrampage", "_blank");
+function fetchBTC() {
+  fetch("https://api.coindesk.com/v1/bpi/currentprice/USD.json")
+    .then((res) => res.json())
+    .then((data) => {
+      const rate = data.bpi.USD.rate;
+      document.getElementById("btcRate").innerText = `1 BTC = $${rate}`;
+    })
+    .catch(() => {
+      document.getElementById("btcRate").innerText = "Error fetching BTC rate.";
+    });
 }
 
-function withdraw() {
-  alert("✅ Withdrawal request submitted.");
-}
+window.onload = fetchBTC;
